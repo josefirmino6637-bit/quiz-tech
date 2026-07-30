@@ -3,68 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Tech & Lógica</title>
+    <title>Quiz Tech Pro</title>
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: #0f172a;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
             color: #f8fafc;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            min-height: 100vh;
+            padding: 16px;
         }
-        .quiz-container {
-            background-color: #1e293b;
+        .app-container {
+            background-color: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             padding: 24px;
-            border-radius: 12px;
+            border-radius: 20px;
             width: 100%;
-            max-width: 400px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            max-width: 420px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
         }
-        h2 { font-size: 1.2rem; margin-bottom: 16px; }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .badge {
+            background-color: #3b82f6;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            color: #f1f5f9;
+        }
         .btn {
             display: block;
             width: 100%;
-            padding: 12px;
-            margin: 8px 0;
+            padding: 14px 16px;
+            margin: 10px 0;
             background-color: #334155;
             color: white;
-            border: none;
-            border-radius: 8px;
+            border: 2px solid transparent;
+            border-radius: 12px;
             cursor: pointer;
             font-size: 1rem;
             text-align: left;
-            transition: background 0.2s;
+            transition: all 0.2s ease;
         }
-        .btn:hover { background-color: #3b82f6; }
-        #score-container { text-align: center; }
+        .btn:hover, .btn:focus {
+            background-color: #1e293b;
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+        #score-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+        #score-container h2 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+        .btn-restart {
+            background-color: #3b82f6;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .btn-restart:hover {
+            background-color: #2563eb;
+        }
     </style>
 </head>
 <body>
 
-    <div class="quiz-container" id="quiz">
-        <h2 id="question">Carregando pergunta...</h2>
+    <div class="app-container" id="quiz">
+        <div class="header">
+            <span id="progress">Carregando...</span>
+            <span class="badge">Tech Quiz</span>
+        </div>
+        <h2 id="question">Preparando o app...</h2>
         <div id="options"></div>
     </div>
 
     <script>
         const perguntas = [
             {
-                pergunta: "Qual linguagem é padrão para interatividade no Front-End?",
+                pergunta: "Qual linguagem é padrão para interatividade e lógica no Front-End?",
                 opcoes: ["Python", "JavaScript", "SQL", "C++"],
                 correta: 1
             },
             {
-                pergunta: "O que significa a sigla HTML?",
+                pergunta: "O que significa a sigla HTML na web?",
                 opcoes: ["HyperText Markup Language", "High Tech Modern Language", "Hyper Transfer Machine Logic", "Home Tool Markup Language"],
                 correta: 0
             },
             {
-                pergunta: "Qual comando do Git envia o código para o repositório remoto?",
+                pergunta: "Qual comando do Git envia o código local para o repositório remoto?",
                 opcoes: ["git pull", "git commit", "git push", "git clone"],
                 correta: 2
+            },
+            {
+                pergunta: "Onde o GitHub Pages hospeda os sites gratuitamente?",
+                opcoes: ["Em servidores locais", "Em repositórios públicos na nuvem", "Apenas no seu celular", "Em pendrives virtuais"],
+                correta: 1
             }
         ];
 
@@ -73,11 +130,13 @@
 
         const questionEl = document.getElementById("question");
         const optionsEl = document.getElementById("options");
+        const progressEl = document.getElementById("progress");
 
         function carregarPergunta() {
             if (perguntaAtual < perguntas.length) {
                 let atual = perguntas[perguntaAtual];
-                questionEl.textContent = `(${perguntaAtual + 1}/${perguntas.length}) ${atual.pergunta}`;
+                progressEl.textContent = `Questão ${perguntaAtual + 1} de ${perguntas.length}`;
+                questionEl.textContent = atual.pergunta;
                 optionsEl.innerHTML = "";
                 
                 atual.opcoes.forEach((opcao, index) => {
@@ -90,9 +149,9 @@
             } else {
                 document.getElementById("quiz").innerHTML = `
                     <div id="score-container">
-                        <h2>Fim de Jogo! 🚀</h2>
-                        <p>Você acertou ${pontuacao} de ${perguntas.length} perguntas.</p>
-                        <button class="btn" style="text-align:center;" onclick="location.reload()">Jogar Novamente</button>
+                        <h2>Aplicativo Finalizado! 🚀</h2>
+                        <p style="margin-bottom: 16px; font-size: 1.1rem;">Você acertou <strong>${pontuacao}</strong> de <strong>${perguntas.length}</strong> perguntas.</p>
+                        <button class="btn btn-restart" onclick="location.reload()">Jogar Novamente</button>
                     </div>
                 `;
             }
